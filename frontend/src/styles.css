@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #edf1f7;
+  background: #101318;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+.app { max-width: 1200px; margin: auto; padding: 0 32px; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 30px 0; border-bottom: 1px solid #2a303b; }
+.brand { font-size: 25px; font-weight: 700; text-decoration: none; }
+.brand span { color: #76a6ff; }
+.nav-link { color: #c0c9d7; font-size: 15px; text-underline-offset: 5px; }
+.hero { padding: 100px 0 90px; max-width: 820px; }
+.eyebrow { color: #9cbcff; font-size: 16px; }
+h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1.06; letter-spacing: -0.055em; margin: 24px 0; }
+.intro { max-width: 540px; font-size: 19px; line-height: 1.7; color: #b4c0d0; }
+.button { display: inline-block; margin-top: 20px; padding: 15px 23px; background: #a5c4ff; color: #10203d; border-radius: 10px; text-decoration: none; font-weight: 700; }
+.button:hover { background: #c4d8ff; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; border-top: 1px solid #2a303b; padding: 42px 0 70px; }
+h2 { font-size: 21px; font-weight: 500; }
+.features p { color: #b4c0d0; line-height: 1.7; font-size: 16px; }
+footer { color: #a0adbf; padding: 28px 0; border-top: 1px solid #2a303b; font-size: 14px; }
+a:focus-visible { outline: 3px solid #a5c4ff; outline-offset: 5px; }
+@media (max-width: 650px) {
+  .app { padding: 0 22px; }
+  .hero { padding: 62px 0; }
+  .features { grid-template-columns: 1fr; gap: 12px; }
+}

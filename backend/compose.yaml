@@ -1,0 +1,18 @@
+services:
+  database:
+    image: postgis/postgis:17-3.5-alpine
+    environment:
+      POSTGRES_DB: peerstack
+      POSTGRES_USER: peerstack
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - database-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U peerstack -d peerstack"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  database-data: {}
