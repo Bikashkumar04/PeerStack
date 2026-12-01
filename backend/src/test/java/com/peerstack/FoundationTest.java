@@ -32,6 +32,6 @@ class FoundationTest {
     @Test
     void unimplementedEndpointIsProtected() {
         var response = client.getForEntity("/users", String.class);
-        assertThat(response.getStatusCode().value()).isEqualTo(403);
+        assertThat(response.getStatusCode().value()).isEqualTo(401);
     }
 }

@@ -10,7 +10,7 @@ Implemented Java 21 with Spring Boot 3.5.16, PostgreSQL 17 with PostGIS 3.5, Fly
 
 Prerequisites are Java 21, Maven 3.6.3+, Node 22.12+ and Docker.
 
-Set DATABASE_PASSWORD to a local development password in each shell that starts the database or backend. Use the same value in both shells.
+Set DATABASE_PASSWORD to a local development password in each shell that starts the database or backend. Use the same value in both shells. For the backend, also set JWT_SECRET to a random secret of at least 32 bytes and COOKIE_SECURE=false for local HTTP development.
 
 From backend, run:
 
@@ -27,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:5173. Vite forwards /api requests to localhost:8080. The backend health endpoint is http://localhost:8080/api/actuator/health and includes database connectivity. All other backend endpoints are protected while account features are being built.
+Open http://localhost:5173. Vite forwards /api requests to localhost:8080. The backend health endpoint is http://localhost:8080/api/actuator/health and includes database connectivity. Account endpoints are available under /api/auth. See [Phase 2 setup](backend/PHASE_2.md) for email, signing keys and OAuth configuration.
 
 The database uses localhost port 5433. Override DATABASE_URL and DATABASE_USER to use another PostgreSQL instance. Flyway owns the peerstack schema and provisions PostGIS in public. The database provisioning role needs extension creation rights.
 
