@@ -3,6 +3,7 @@ import AccountPanel from '../features/auth/AccountPanel';
 import AccountHome from '../features/auth/AccountHome';
 import ProfilePage from '../features/profile/ProfilePage';
 import ConnectionsPage from '../features/connections/ConnectionsPage';
+import DiscoveryPage from '../features/discovery/DiscoveryPage';
 
 const oauthReturnKey = 'peerstack.oauthConnectionLink';
 
@@ -12,6 +13,7 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [hash, setHash] = useState(() => window.location.hash);
   const [section, linkQuery] = hash.slice(1).split('?');
+  const currentPage = ['profile', 'connections', 'account'].includes(section) ? section : 'discover';
   const [loading, setLoading] = useState(true);
   const [sessionError, setSessionError] = useState('');
 
@@ -68,16 +70,18 @@ export default function App() {
     onLogin={account => { setUser(account); closePanel(); }} /></div>;
   if (user) return <div className="app">
     <header className="header">
-      <a className="brand" href="#profile">PeerStack<span>.</span></a>
+      <a className="brand" href="#discover">PeerStack<span>.</span></a>
       <nav className="member-nav" aria-label="Member navigation">
-        <a className="nav-link" href="#profile" aria-current={section !== 'connections' ? 'page' : undefined}>Profile</a>
+        <a className="nav-link" href="#discover" aria-current={currentPage === 'discover' ? 'page' : undefined}>Discover</a>
+        <a className="nav-link" href="#profile" aria-current={currentPage === 'profile' ? 'page' : undefined}>Profile</a>
         <a className="nav-link" href="#connections" aria-current={section === 'connections' ? 'page' : undefined}>Connections</a>
-        <a className="nav-link" href="#account">Account settings</a>
+        <a className="nav-link" href="#account" aria-current={currentPage === 'account' ? 'page' : undefined}>Account</a>
       </nav>
     </header>
-    <div id="profile" hidden={section === 'connections'}><ProfilePage /></div>
+    {currentPage === 'discover' && <DiscoveryPage user={user} />}
+    <div id="profile" hidden={currentPage !== 'profile'}><ProfilePage /></div>
     {section === 'connections' && <ConnectionsPage user={user} memberId={new URLSearchParams(linkQuery).get('member')} />}
-    <div id="account"><AccountHome user={user} onLogout={() => setUser(null)} /></div>
+    <div id="account" hidden={currentPage !== 'account'}><AccountHome user={user} onLogout={() => setUser(null)} /></div>
   </div>;
   return (
     <div className="app">

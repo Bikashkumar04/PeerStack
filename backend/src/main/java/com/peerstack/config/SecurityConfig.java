@@ -35,6 +35,7 @@ public class SecurityConfig {
                         "/auth/forgot-password", "/auth/reset-password", "/oauth2/**", "/login/oauth2/**").permitAll()
                 .requestMatchers("/auth/me", "/profiles/me", "/profiles/me/avatar").authenticated()
                 .requestMatchers("/connections", "/connections/**").authenticated()
+                .requestMatchers("/discovery/**").authenticated()
                 .anyRequest().denyAll());
         http.exceptionHandling(errors -> errors
                 .authenticationEntryPoint((request, response, exception) -> {

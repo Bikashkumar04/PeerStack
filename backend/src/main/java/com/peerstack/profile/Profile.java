@@ -3,6 +3,7 @@ package com.peerstack.profile;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.*;
+import org.hibernate.annotations.BatchSize;
 
 @Entity
 @Table(name = "profiles")
@@ -19,16 +20,19 @@ public class Profile {
     private String avatarPublicId;
     private Instant updatedAt = Instant.now();
 
+    @BatchSize(size = 12)
     @ElementCollection
     @CollectionTable(name = "profile_skills", joinColumns = @JoinColumn(name = "user_id"))
     @Column(name = "skill")
     private Set<String> skills = new TreeSet<>();
 
+    @BatchSize(size = 12)
     @ElementCollection
     @CollectionTable(name = "profile_education", joinColumns = @JoinColumn(name = "user_id"))
     @OrderColumn(name = "position")
     private List<Education> education = new ArrayList<>();
 
+    @BatchSize(size = 12)
     @ElementCollection
     @CollectionTable(name = "profile_experience", joinColumns = @JoinColumn(name = "user_id"))
     @OrderColumn(name = "position")
@@ -61,7 +65,7 @@ public class Profile {
         updatedAt = Instant.now();
     }
 
-    View view() {
+    public View view() {
         var details = new ProfileDetails(displayName, headline, bio, city, website, githubUrl,
                 linkedinUrl, skills.stream().sorted().toList(),
                 education.stream().map(Education::view).toList(),

@@ -57,3 +57,7 @@ Implemented profile editing, skills, education, experience, social links and Clo
 ## Phase 4 — Connections
 
 Verified members can share a connection link, send and respond to requests, and view accepted connections. See the [backend API and rules](backend/PHASE_4.md) and [frontend walkthrough](frontend/PHASE_4.md).
+
+## Phase 5 — Discovery
+
+Verified members can browse recommended developers anywhere or within a saved radius. See the [backend design and API](backend/PHASE_5.md) and [frontend walkthrough](frontend/PHASE_5.md).
