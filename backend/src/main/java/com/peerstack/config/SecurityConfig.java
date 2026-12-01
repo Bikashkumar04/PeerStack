@@ -36,6 +36,7 @@ public class SecurityConfig {
                 .requestMatchers("/auth/me", "/profiles/me", "/profiles/me/avatar").authenticated()
                 .requestMatchers("/connections", "/connections/**").authenticated()
                 .requestMatchers("/discovery/**").authenticated()
+                .requestMatchers("/chat/**").authenticated()
                 .anyRequest().denyAll());
         http.exceptionHandling(errors -> errors
                 .authenticationEntryPoint((request, response, exception) -> {

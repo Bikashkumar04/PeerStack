@@ -61,3 +61,7 @@ Verified members can share a connection link, send and respond to requests, and 
 ## Phase 5 — Discovery
 
 Verified members can browse recommended developers anywhere or within a saved radius. See the [backend design and API](backend/PHASE_5.md) and [frontend walkthrough](frontend/PHASE_5.md).
+
+## Phase 6 — Chat
+
+Verified members can message accepted connections with real-time updates, saved history, and read receipts. See the [backend API and transport](backend/PHASE_6.md) and [frontend walkthrough](frontend/PHASE_6.md).
