@@ -69,5 +69,11 @@ public class Profile {
         return new View(userId, details, avatarUrl, updatedAt);
     }
 
+    public Card card() {
+        return new Card(userId, displayName, headline, avatarUrl);
+    }
+
+    public record Card(UUID userId, String displayName, String headline, String avatarUrl) {}
+
     public record View(UUID userId, ProfileDetails details, String avatarUrl, Instant updatedAt) {}
 }

@@ -77,3 +77,21 @@ textarea:focus-visible { outline: 3px solid #a5c4ff; outline-offset: 4px; }
   .avatar-editor { flex-direction: column; }
   .header { gap: 15px; }
 }
+
+.member-nav, .connection-tabs, .connection-actions, .connection-share { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.member-nav [aria-current], .connection-tabs [aria-pressed="true"] { color: #101b32; background: #a5c4ff; }
+.member-nav [aria-current] { border-radius: 6px; padding: 6px 10px; }
+.connections-page { max-width: 800px; margin-inline: auto; }
+.connection-panel { padding: 24px; margin-bottom: 20px; background: #171d26; border: 1px solid #303b4b; border-radius: 16px; }
+.connection-panel h2 { margin-top: 0; }
+.connection-share input { flex: 1 1 250px; min-width: 0; padding: 10px; border: 1px solid #566376; border-radius: 8px; background: #101720; color: inherit; font: inherit; }
+.connection-list { list-style: none; margin: 12px 0; padding: 0; }
+.connection-list li, .connection-member { display: flex; align-items: center; gap: 14px; }
+.connection-list li { justify-content: space-between; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid #303b4b; }
+.connection-member { min-width: 0; overflow-wrap: anywhere; }
+.connection-member p { margin: 4px 0 0; color: #b4c0d0; }
+.connection-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex-shrink: 0; font-size: 20px; }
+@media (max-width: 500px) {
+  .member-nav { gap: 6px 12px; }
+  .connection-panel { padding: 16px; }
+}

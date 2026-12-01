@@ -9,7 +9,7 @@ const titles = {
   reset: 'Choose a new password',
 };
 
-export default function AccountPanel({ initialMode, token, onLogin, onClose }) {
+export default function AccountPanel({ initialMode, token, onLogin, onClose, onProviderSignIn }) {
   const [mode, setMode] = useState(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -75,8 +75,8 @@ export default function AccountPanel({ initialMode, token, onLogin, onClose }) {
       {['login', 'register'].includes(mode) && <>
         <div className="provider-links">
           {import.meta.env.VITE_OAUTH_ENABLED === 'true' && <>
-            <a href="/api/oauth2/authorization/google">Continue with Google</a>
-            <a href="/api/oauth2/authorization/github">Continue with GitHub</a>
+            <a href="/api/oauth2/authorization/google" onClick={onProviderSignIn}>Continue with Google</a>
+            <a href="/api/oauth2/authorization/github" onClick={onProviderSignIn}>Continue with GitHub</a>
           </>}
         </div>
         <button className="text-button" onClick={() => switchMode(mode === 'login' ? 'register' : 'login')}>
