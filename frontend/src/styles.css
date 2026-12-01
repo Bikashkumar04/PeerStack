@@ -41,3 +41,39 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .hint { font-size: 14px; color: #b4c0d0; }
 .error { color: #ffb8b8; }
 input:focus-visible, button:focus-visible { outline: 3px solid #a5c4ff; outline-offset: 4px; }
+.profile-page { padding: 45px 0; }
+.profile-heading { max-width: 700px; margin-bottom: 36px; }
+.profile-heading h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.04em; }
+.profile-heading .intro { font-size: 17px; }
+.profile-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
+.profile-aside { position: sticky; top: 25px; color: #b4c0d0; line-height: 1.7; }
+.profile-aside h2 { color: #edf1f7; }
+.profile-card { background: #171d26; border: 1px solid #303b4b; border-radius: 16px; padding: 30px; min-width: 0; }
+.profile-section { padding: 8px 0 28px; margin-bottom: 20px; border-bottom: 1px solid #303b4b; }
+.profile-section h2 { margin-top: 6px; }
+.profile-section label { display: grid; gap: 8px; margin: 18px 0; }
+.profile-section input, .profile-section textarea { width: 100%; min-width: 0; padding: 12px; border: 1px solid #566376; border-radius: 8px; background: #101720; color: #edf1f7; font: inherit; color-scheme: dark; }
+.profile-section textarea { resize: vertical; }
+.profile-fields { padding: 0; margin: 0; border: 0; min-width: 0; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.history-entry { border: 1px solid #3b4658; border-radius: 10px; padding: 15px; margin: 20px 0; min-width: 0; }
+.history-entry legend { color: #b4c0d0; padding: 0 8px; }
+.secondary-button { border: 1px solid #6b86ac; border-radius: 8px; padding: 10px 16px; color: #c6dbff; background: transparent; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.profile-actions .button { margin: 0; }
+.avatar-editor { display: flex; align-items: flex-start; gap: 22px; }
+.avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.avatar-placeholder { display: grid; place-items: center; font-size: 32px; background: #2e4568; color: #c6dbff; }
+.upload-label { font-size: 14px; }
+.upload-label input { font-size: 13px; }
+textarea:focus-visible { outline: 3px solid #a5c4ff; outline-offset: 4px; }
+@media (max-width: 800px) {
+  .profile-layout { grid-template-columns: 1fr; gap: 15px; }
+  .profile-aside { position: static; }
+  .profile-card { padding: 20px; }
+}
+@media (max-width: 500px) {
+  .field-grid { grid-template-columns: 1fr; }
+  .avatar-editor { flex-direction: column; }
+  .header { gap: 15px; }
+}

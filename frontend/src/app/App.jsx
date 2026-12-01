@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import AccountPanel from '../features/auth/AccountPanel';
 import AccountHome from '../features/auth/AccountHome';
+import ProfilePage from '../features/profile/ProfilePage';
 export default function App() {
   const query = new URLSearchParams(window.location.search);
   const [mode, setMode] = useState(['verify', 'reset'].includes(query.get('action')) ? query.get('action') : null);
@@ -30,7 +31,11 @@ export default function App() {
   if (mode) return <div className="app"><AccountPanel key={mode} initialMode={mode}
     token={query.get('token')} onClose={closePanel}
     onLogin={account => { setUser(account); closePanel(); }} /></div>;
-  if (user) return <div className="app"><AccountHome user={user} onLogout={() => setUser(null)} /></div>;
+  if (user) return <div className="app">
+    <header className="header"><a className="brand" href="/">PeerStack<span>.</span></a><a className="nav-link" href="#account">Account settings</a></header>
+    <ProfilePage />
+    <div id="account"><AccountHome user={user} onLogout={() => setUser(null)} /></div>
+  </div>;
   return (
     <div className="app">
       <header className="header">

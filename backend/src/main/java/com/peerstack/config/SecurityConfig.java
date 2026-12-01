@@ -33,7 +33,7 @@ public class SecurityConfig {
                 .requestMatchers("/actuator/health", "/actuator/health/**", "/auth/csrf",
                         "/auth/register", "/auth/login", "/auth/logout", "/auth/verification", "/auth/verify",
                         "/auth/forgot-password", "/auth/reset-password", "/oauth2/**", "/login/oauth2/**").permitAll()
-                .requestMatchers("/auth/me").authenticated()
+                .requestMatchers("/auth/me", "/profiles/me", "/profiles/me/avatar").authenticated()
                 .anyRequest().denyAll());
         http.exceptionHandling(errors -> errors
                 .authenticationEntryPoint((request, response, exception) -> {

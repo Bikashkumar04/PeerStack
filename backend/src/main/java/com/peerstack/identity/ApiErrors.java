@@ -17,12 +17,17 @@ public class ApiErrors {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ResponseEntity<Map<String,String>> validationError() {
-        return ResponseEntity.badRequest().body(Map.of("message", "Check your email and required fields."));
+        return ResponseEntity.badRequest().body(Map.of("message", "Check the required fields and their allowed lengths."));
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     ResponseEntity<Map<String,String>> conflict() {
         return ResponseEntity.status(409).body(Map.of("message", "The account already exists. Please sign in."));
+    }
+
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    ResponseEntity<Map<String,String>> uploadTooLarge() {
+        return ResponseEntity.status(413).body(Map.of("message", "Choose an image smaller than 5 MB."));
     }
 
     @ExceptionHandler(MailException.class)

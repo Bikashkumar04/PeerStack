@@ -49,3 +49,7 @@ Backend integration tests run against the configured PostGIS database and verify
 | 8 | Deployment, backups and monitoring | chore: prepare production deployment |
 
 Review and commit each completed phase before beginning the next.
+
+## Phase 3 — Profiles
+
+Implemented profile editing, skills, education, experience, social links and Cloudinary avatar management. See [backend setup and API](backend/PHASE_3.md) and [frontend behavior and acceptance](frontend/PHASE_3.md). Configure Cloudinary credentials on the backend to enable uploads. Run npm test in frontend for API transport checks.
