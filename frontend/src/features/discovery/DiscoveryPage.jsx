@@ -67,7 +67,7 @@ export default function DiscoveryPage({ user }) {
   const match = matches?.find(groups[group].includes);
 
   return (
-    <main className="profile-page" id="discover">
+    <section className="profile-page" id="discover">
       <div className="profile-heading"><h1>Discover developers</h1></div>
       {!user.emailVerified ? <p>Verify your email to find and connect with other developers. <a href="#account">Account settings</a></p> :
         <div className="discovery-layout">
@@ -100,6 +100,6 @@ export default function DiscoveryPage({ user }) {
             </div>}
           </section>
         </div>}
-    </main>
+    </section>
   );
 }

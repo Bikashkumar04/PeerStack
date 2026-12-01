@@ -25,7 +25,7 @@ export default function ChatPage({ user, connectionId }) {
     setAttempt(value => value + 1);
   }
 
-  return <main className="profile-page" id="chat">
+  return <section className="profile-page" id="chat">
     <div className="profile-heading"><h1>Messages</h1></div>
     {!user.emailVerified ? <p>Verify your email to send messages. <a href="#account">Account settings</a></p> :
       <div className={'chat-layout' + (selected ? ' chat-selected' : '')}>
@@ -54,5 +54,5 @@ export default function ChatPage({ user, connectionId }) {
           {connectionId ? <p role="alert" className="error">This conversation link is invalid.</p> : <p>Choose a connection to start a conversation.</p>}
         </section>}
       </div>}
-  </main>;
+  </section>;
 }

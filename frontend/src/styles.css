@@ -144,3 +144,34 @@ textarea:focus-visible { outline: 3px solid #a5c4ff; outline-offset: 4px; }
   .chat-bubble { max-width: 92%; }
   .member-nav .nav-link { font-size: 14px; padding-inline: 3px; }
 }
+
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 20; padding: 12px 16px; border-radius: 8px;
+  background: #a5c4ff; color: #10203d; transform: translateY(calc(-100% - 20px)); }
+.skip-link:focus { transform: none; }
+.main-content:focus { outline: none; }
+.main-content h1:focus-visible { outline: 3px solid #a5c4ff; outline-offset: 6px; border-radius: 4px; }
+.session-status { padding: 12px 0; }
+.app :where(button, .member-nav a) { min-height: 44px; }
+.app :where(input, textarea, select) { max-width: 100%; }
+.member-nav a { display: inline-flex; align-items: center; justify-content: center; padding-inline: 10px; }
+.member-nav [aria-current] { text-decoration: none; }
+.account-panel p, .chat-header, .profile-section { overflow-wrap: anywhere; }
+.app [hidden] { display: none; }
+@media (max-width: 720px) {
+  html:has(.member-nav) { scroll-padding-bottom: calc(85px + env(safe-area-inset-bottom)); }
+  .app:has(.member-nav) { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .member-nav { flex-wrap: nowrap; gap: 3px; }
+  .member-nav .nav-link { padding-inline: 5px; }
+  .chat-composer textarea, .profile-section input, .profile-section textarea, .discovery-settings select { font-size: 16px; }
+}
+@media (max-width: 355px), (max-width: 720px) and (max-height: 410px) {
+  html:has(.member-nav) { scroll-padding-bottom: 0; }
+  .app:has(.member-nav) { padding-bottom: 10px; }
+  .header:has(.member-nav) { align-items: flex-start; flex-direction: column; }
+  .member-nav { position: static; flex-wrap: wrap; justify-content: flex-start; background: transparent;
+    border: 0; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .skip-link { transition: none; }
+}

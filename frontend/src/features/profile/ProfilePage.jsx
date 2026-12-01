@@ -62,12 +62,12 @@ export default function ProfilePage() {
     }
   }
 
-  if (loading) return <main className="profile-page"><p role="status">Loading your profile…</p></main>;
-  if (!profile) return <main className="profile-page"><p role="alert" className="error">{error}</p>
-    <button className="button" onClick={() => setAttempt(value => value + 1)}>Try again</button></main>;
+  if (loading) return <section className="profile-page"><p role="status">Loading your profile…</p></section>;
+  if (!profile) return <section className="profile-page"><p role="alert" className="error">{error}</p>
+    <button className="button" onClick={() => setAttempt(value => value + 1)}>Try again</button></section>;
 
   return (
-    <main className="profile-page">
+    <section className="profile-page">
       <div className="profile-heading">
         <p className="eyebrow">Make your introduction</p>
         <h1>Your developer profile</h1>
@@ -135,6 +135,6 @@ export default function ProfilePage() {
           </form>
         </div>
       </div>
-    </main>
+    </section>
   );
 }

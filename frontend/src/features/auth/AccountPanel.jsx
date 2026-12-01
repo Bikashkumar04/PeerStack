@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '../../lib/api';
 
 const titles = {
@@ -9,15 +9,22 @@ const titles = {
   reset: 'Choose a new password',
 };
 
-export default function AccountPanel({ initialMode, token, onLogin, onClose, onProviderSignIn }) {
+export default function AccountPanel({ initialMode, token, onLogin, onClose, onProviderSignIn, onChallengeComplete, expired }) {
   const [mode, setMode] = useState(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const heading = useRef(null);
+  const previousMode = useRef(mode);
   const needsEmail = ['login', 'register', 'forgot'].includes(mode);
   const needsPassword = ['login', 'register', 'reset'].includes(mode);
+
+  useEffect(() => {
+    if (previousMode.current !== mode) heading.current?.focus();
+    previousMode.current = mode;
+  }, [mode]);
 
   async function submit(event) {
     event.preventDefault();
@@ -34,7 +41,7 @@ export default function AccountPanel({ initialMode, token, onLogin, onClose, onP
       if (mode === 'login') onLogin(result);
       else setMessage(result.message);
       if (['verify', 'reset'].includes(mode)) {
-        window.history.replaceState({}, '', '/');
+        onChallengeComplete(mode);
         setMode('login');
       }
     } catch (problem) {
@@ -53,20 +60,22 @@ export default function AccountPanel({ initialMode, token, onLogin, onClose, onP
 
   return (
     <section className="account-panel" aria-labelledby="account-title">
-      <button className="text-button" onClick={onClose}>Back to home</button>
-      <h1 id="account-title">{titles[mode]}</h1>
-      <form onSubmit={submit}>
+      <button className="text-button" disabled={busy} onClick={onClose}>{expired ? 'Leave workspace' : 'Back to home'}</button>
+      <h1 id="account-title" ref={heading} tabIndex={-1}>{titles[mode]}</h1>
+      {expired && <p role="status">Your session expired. Sign in to the same account to keep your edits in this tab.</p>}
+      <form onSubmit={submit} aria-busy={busy}>
         {needsEmail && <label>Email
           <input type="email" autoComplete="email" required maxLength={254}
             value={email} onChange={event => setEmail(event.target.value)} />
         </label>}
         {needsPassword && <label>Password
           <input type="password" required maxLength={72}
+            aria-describedby={mode === 'login' ? undefined : 'password-help'}
             minLength={mode === 'login' ? 1 : 12}
             autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
             value={password} onChange={event => setPassword(event.target.value)} />
         </label>}
-        {['register', 'reset'].includes(mode) && <p className="hint">Use at least 12 characters. Maximum 72 UTF-8 bytes.</p>}
+        {['register', 'reset'].includes(mode) && <p className="hint" id="password-help">Use at least 12 characters. Maximum 72 UTF-8 bytes.</p>}
         {mode === 'verify' && <p>Confirm to verify the email associated with this link.</p>}
         {error && <p role="alert" className="error">{error}</p>}
         {message && <p role="status">{message}</p>}
@@ -79,12 +88,12 @@ export default function AccountPanel({ initialMode, token, onLogin, onClose, onP
             <a href="/api/oauth2/authorization/github" onClick={onProviderSignIn}>Continue with GitHub</a>
           </>}
         </div>
-        <button className="text-button" onClick={() => switchMode(mode === 'login' ? 'register' : 'login')}>
+        <button className="text-button" disabled={busy} onClick={() => switchMode(mode === 'login' ? 'register' : 'login')}>
           {mode === 'login' ? 'Create an account' : 'Already registered? Sign in'}
         </button>
-        <button className="text-button" onClick={() => switchMode('forgot')}>Forgot password?</button>
+        <button className="text-button" disabled={busy} onClick={() => switchMode('forgot')}>Forgot password?</button>
       </>}
-      {mode === 'forgot' && <button className="text-button" onClick={() => switchMode('login')}>Return to sign in</button>}
+      {mode === 'forgot' && <button className="text-button" disabled={busy} onClick={() => switchMode('login')}>Return to sign in</button>}
     </section>
   );
 }

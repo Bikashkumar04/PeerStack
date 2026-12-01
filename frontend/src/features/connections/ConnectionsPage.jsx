@@ -130,7 +130,7 @@ export default function ConnectionsPage({ user, memberId }) {
     }
   }
 
-  return <main className="profile-page connections-page" id="connections">
+  return <section className="profile-page connections-page" id="connections">
     <div className="profile-heading"><h1>Connections</h1></div>
     {!user.emailVerified ? <p>Verify your email to send and manage requests. <a href="#account">Account settings</a></p> : <>
       {memberId && <ConnectLink key={memberId} memberId={memberId} onSent={() => changePage('OUTGOING')} />}
@@ -180,5 +180,5 @@ export default function ConnectionsPage({ user, memberId }) {
         </>}
       </section>
     </>}
-  </main>;
+  </section>;
 }
