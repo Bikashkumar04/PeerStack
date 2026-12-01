@@ -164,6 +164,8 @@ export default function ConnectionsPage({ user, memberId }) {
                   <button className="secondary-button" type="button" disabled={working}
                     aria-label={'Decline request from ' + member.displayName} onClick={() => update(id, 'DECLINE')}>Decline</button>
                 </>}
+                {view === 'ACCEPTED' && <a className="nav-link" href={'#chat?connection=' + id}
+                  aria-label={'Message ' + member.displayName}>Message</a>}
                 {view === 'OUTGOING' && <button className="secondary-button" type="button" disabled={working}
                   aria-label={'Withdraw request to ' + member.displayName} onClick={() => update(id)}>Withdraw</button>}
               </div>

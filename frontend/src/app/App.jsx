@@ -4,6 +4,7 @@ import AccountHome from '../features/auth/AccountHome';
 import ProfilePage from '../features/profile/ProfilePage';
 import ConnectionsPage from '../features/connections/ConnectionsPage';
 import DiscoveryPage from '../features/discovery/DiscoveryPage';
+import ChatPage from '../features/chat/ChatPage';
 
 const oauthReturnKey = 'peerstack.oauthConnectionLink';
 
@@ -13,7 +14,7 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [hash, setHash] = useState(() => window.location.hash);
   const [section, linkQuery] = hash.slice(1).split('?');
-  const currentPage = ['profile', 'connections', 'account'].includes(section) ? section : 'discover';
+  const currentPage = ['profile', 'connections', 'chat', 'account'].includes(section) ? section : 'discover';
   const [loading, setLoading] = useState(true);
   const [sessionError, setSessionError] = useState('');
 
@@ -75,12 +76,14 @@ export default function App() {
         <a className="nav-link" href="#discover" aria-current={currentPage === 'discover' ? 'page' : undefined}>Discover</a>
         <a className="nav-link" href="#profile" aria-current={currentPage === 'profile' ? 'page' : undefined}>Profile</a>
         <a className="nav-link" href="#connections" aria-current={section === 'connections' ? 'page' : undefined}>Connections</a>
+        <a className="nav-link" href="#chat" aria-current={currentPage === 'chat' ? 'page' : undefined}>Messages</a>
         <a className="nav-link" href="#account" aria-current={currentPage === 'account' ? 'page' : undefined}>Account</a>
       </nav>
     </header>
     {currentPage === 'discover' && <DiscoveryPage user={user} />}
     <div id="profile" hidden={currentPage !== 'profile'}><ProfilePage /></div>
     {section === 'connections' && <ConnectionsPage user={user} memberId={new URLSearchParams(linkQuery).get('member')} />}
+    {currentPage === 'chat' && <ChatPage user={user} connectionId={new URLSearchParams(linkQuery).get('connection')} />}
     <div id="account" hidden={currentPage !== 'account'}><AccountHome user={user} onLogout={() => setUser(null)} /></div>
   </div>;
   return (
